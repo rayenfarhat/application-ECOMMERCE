@@ -1,0 +1,75 @@
+﻿@model IEnumerable<WebApplication2.Models.Product>
+
+@{
+    ViewData["Title"] = "Liste des produits";
+}
+
+@section Styles {
+    <style>
+        /* Carte avec hover */
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+            .product-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            }
+
+        .product-image {
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Footer boutons sur la même ligne, petits */
+        .card-footer {
+            display: flex;
+            justify-content: space-around; /* espace entre les boutons */
+        }
+
+            .card-footer .btn {
+                padding: 0.4rem 0.8rem; /* plus petit padding */
+                font-size: 0.9rem; /* texte plus petit */
+            }
+    </style>
+}
+
+<h1 class="mb-4">Liste des produits</h1>
+
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var product in Model)
+    {
+        var photoPath = Url.Content("~/images/" + (product.Image ?? "noimage.jpg"));
+        <div class="col">
+            <div class="card product-card h-100">
+                <img src="@photoPath" class="card-img-top product-image" alt="@product.Name" />
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text">
+                        <b>Prix :</b> @product.Price Dinars<br />
+                        <b>Quantité :</b> @product.QteStock<br />
+                        <b>Catégorie :</b> @product.Category.CategoryName
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a asp-controller="Product" asp-action="Details" asp-route-id="@product.ProductId" class="btn btn-lindt-primary">Voir</a>
+                    <a asp-controller="Panier" asp-action="AddProduct" class="btn btn-outline-secondary" asp-route-id="@product.ProductId">Ajouter Au Panier</a>
+
+                </div>
+            </div>
+        </div>
+     
+
+    }
+</div>
+<!-- Pagination -->
+<div class="pagination">
+    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+        <a asp-action="Index" asp-route-categoryId="@ViewBag.CategoryId"
+           asp-route-page="@i" class="btn btn-secondary m-1">
+            @i
+        </a>
+    }
+</div>

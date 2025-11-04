@@ -1,0 +1,40 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<IdentityRole>
+
+@{
+    ViewBag.Title = "Liste des rôles";
+}
+
+<h1 class="mb-4 text-center text-primary">Liste des rôles</h1>
+
+<div class="mb-3 text-end">
+    <a class="btn btn-success" asp-controller="Admin" asp-action="CreateRole">➕ Ajouter un rôle</a>
+</div>
+
+@if (Model.Any())
+{
+    @foreach (var role in Model)
+    {
+        <div class="card mb-3 shadow-sm">
+            <div class="card-header bg-dark text-light">
+                <strong>Role ID :</strong> @role.Id
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">@role.Name</h5>
+            </div>
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <a asp-controller="Admin" asp-action="EditRole" asp-route-id="@role.Id" class="btn btn-primary">Edit</a>
+
+                <form method="post" asp-controller="Admin" asp-action="DeleteRole" asp-route-id="@role.Id" onsubmit="return confirm('Voulez-vous vraiment supprimer ce rôle ?');">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-info text-center">
+        Aucun rôle créé. Cliquez sur le bouton ci-dessus pour en créer un.
+    </div>
+}

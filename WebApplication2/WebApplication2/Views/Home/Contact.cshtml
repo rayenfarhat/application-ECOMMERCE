@@ -1,0 +1,137 @@
+﻿@{
+    ViewData["Title"] = "Contact";
+}
+
+<div class="contact-page">
+
+    <!-- Particules lumineuses -->
+    <div class="particle particle1"></div>
+    <div class="particle particle2"></div>
+    <div class="particle particle3"></div>
+    <div class="particle particle4"></div>
+    <div class="particle particle5"></div>
+
+    <div class="contact-container container my-5">
+        <div class="card shadow-lg border-0" style="max-width: 600px; margin: auto; border-radius: 15px;">
+            <div class="card-header text-center text-white py-4"
+                 style="background-color: #2a2a2a; border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                <h3 class="mb-0">Contactez-nous</h3>
+                <p class="text-light mb-0">Nous serons ravis de vous répondre</p>
+            </div>
+
+            <div class="card-body p-4" style="background-color: #333;">
+                <form id="contactForm">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold text-light">Nom</label>
+                        <input type="text" class="form-control border-0 shadow-sm"
+                               id="name" required
+                               style="border-radius: 10px; background-color: #444; color: #fff;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold text-light">Email</label>
+                        <input type="email" class="form-control border-0 shadow-sm"
+                               id="email" required
+                               style="border-radius: 10px; background-color: #444; color: #fff;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="message" class="form-label fw-semibold text-light">Message</label>
+                        <textarea class="form-control border-0 shadow-sm"
+                                  id="message" rows="4" required
+                                  style="border-radius: 10px; background-color: #444; color: #fff;"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn"
+                            class="btn w-100 text-white fw-bold shadow"
+                            style="background-color: #1a73e8; border-radius: 10px;">
+                        Envoyer le message
+                    </button>
+
+                    <div id="successMsg"
+                         class="alert alert-success text-center mt-3"
+                         style="display:none; border-radius:10px;">
+                        ✅ Votre message a été envoyé avec succès !
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+<style>
+.contact-page {
+    position: relative;
+    min-height: 100vh;
+            background-color: #fce7e7;
+    overflow: hidden;
+}
+
+/* Particules lumineuses / shine */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #ffffff, #888);
+    top: -10px;
+    opacity: 0.8;
+    animation: fall 10s linear infinite;
+}
+
+.particle1 { left: 5%; animation-delay: 0s; width: 8px; height: 8px; }
+.particle2 { left: 25%; animation-delay: 2s; width: 12px; height: 12px; }
+.particle3 { left: 50%; animation-delay: 4s; width: 10px; height: 10px; }
+.particle4 { left: 70%; animation-delay: 1s; width: 9px; height: 9px; }
+.particle5 { left: 85%; animation-delay: 3s; width: 11px; height: 11px; }
+
+@@keyframes fall {
+    0% { top: -10px; transform: translateX(0) rotate(0deg); opacity: 0.5; }
+    50% { transform: translateX(15px) rotate(180deg); opacity: 0.8; }
+    100% { top: 100vh; transform: translateX(-15px) rotate(360deg); opacity: 0.5; }
+}
+
+/* Formulaire */
+.contact-container {
+    position: relative;
+    z-index: 10;
+    animation: @@fadeIn 1s ease-in-out;
+}
+
+@@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+}
+
+@section Scripts {
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        // Animation d'entrée
+        $(".contact-container").hide().fadeIn(1000);
+
+        // Formulaire
+        $("#contactForm").submit(function (e) {
+            e.preventDefault();
+            const $btn = $("#submitBtn");
+            const $msg = $("#successMsg");
+
+            $btn.prop("disabled", true).text("Envoi...");
+            $msg.hide();
+
+            setTimeout(function () {
+                $msg.fadeIn(600);
+                $("#contactForm")[0].reset();
+                $btn.prop("disabled", false).text("Envoyer le message");
+
+                setTimeout(function () {
+                    $msg.fadeOut(1000);
+                }, 2500);
+            }, 1000);
+        });
+    });
+</script>
+}

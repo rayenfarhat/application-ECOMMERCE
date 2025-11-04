@@ -1,0 +1,45 @@
+/* Navbar style Lindt */
+.navbar-lindt {
+    background: linear-gradient(90deg, #4B2E2E, #3A2323); /* Chocolat foncé */
+    border-bottom: 4px solid #F4D79B; /* Accent doré */
+    border-radius: 0 0 12px 12px;
+    font-family: 'Georgia', serif;
+    transition: all 0.3s ease;
+}
+
+    .navbar-lindt .navbar-brand {
+        color: #F4D79B;
+        font-weight: bold;
+        font-size: 1.9rem;
+    }
+
+    .navbar-lindt .nav-link {
+        color: #F4D79B !important;
+        margin-right: 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .navbar-lindt .nav-link:hover,
+        .navbar-lindt .dropdown-item:hover {
+            color: #FFD700 !important;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+    .navbar-lindt .dropdown-menu {
+        background-color: #3A2323;
+        border-radius: 8px;
+        border: none;
+    }
+
+/* Bouton recherche style Lindt */
+.search-input {
+    border-radius: 25px;
+    border: 2px solid #F4D79B;
+    padding-left: 15px;
+}
+
+    .search-input:focus {
+        box-shadow: 0 0 10px #FFD700;
+    }

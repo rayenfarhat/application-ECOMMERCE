@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">Bienvenue sur notre boutique</h1>
+        <p class="lead text-muted">Découvrez nos produits par catégorie et profitez des meilleures offres.</p>
+        <button class="btn btn-warning btn-lg mt-3" id="exploreBtn">
+            Explorer maintenant
+        </button>
+    </div>
+
+    <div class="row text-center mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100 hover-card">
+                <img src="~/images/product1.jpg" class="card-img-top rounded" alt="Produits populaires">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Produits populaires</h5>
+                    <p class="card-text text-muted">Découvrez les articles les plus appréciés par nos clients.</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary">Voir plus</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100 hover-card">
+                <img src="~/images/product2.jpg" class="card-img-top rounded" alt="Nouveautés">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Nouveautés</h5>
+                    <p class="card-text text-muted">Les dernières tendances ajoutées à notre catalogue.</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary">Découvrir</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100 hover-card">
+                <img src="~/images/product3.jpg" class="card-img-top rounded" alt="Promotions">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Promotions</h5>
+                    <p class="card-text text-muted">Profitez de réductions exclusives sur plusieurs produits.</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary">Voir les offres</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Animation de défilement quand on clique sur "Explorer maintenant"
+            $("#exploreBtn").click(function () {
+                $("html, body").animate({
+                    scrollTop: $(".row").offset().top
+                }, 800);
+            });
+
+            // Effet hover sur les cartes
+            $(".hover-card").hover(
+                function () {
+                    $(this).addClass("shadow-lg").css("transform", "scale(1.03)");
+                },
+                function () {
+                    $(this).removeClass("shadow-lg").css("transform", "scale(1)");
+                }
+            );
+
+            // Effet fade-in de la page
+            $("body").hide().fadeIn(800);
+        });
+    </script>
+}

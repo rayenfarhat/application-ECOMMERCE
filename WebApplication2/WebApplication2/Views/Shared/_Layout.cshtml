@@ -1,0 +1,293 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using WebApplication2.Models
+@inject AppDbContext _context
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    // Récupération dynamique des catégories
+    var categories = _context.Categories.ToList();
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ChocoLinda</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplication2.styles.css" asp-append-version="true" />
+
+    @RenderSection("Styles", required: false)
+
+    <style>
+        body {
+            background-color: #fff8f0;
+            font-family: "Segoe UI", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        .navbar-custom {
+            background-color: #2e1a15;
+            padding: 1rem 2rem;
+        }
+
+            .navbar-custom .navbar-brand {
+                font-family: 'Georgia', serif;
+                font-size: 1.9rem;
+                color: #f6d77b;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+
+            .navbar-custom .nav-link {
+                color: #f3d9a1 !important;
+                font-weight: 500;
+                margin-right: 15px;
+                transition: all 0.3s ease;
+            }
+
+                .navbar-custom .nav-link:hover,
+                .navbar-custom .dropdown-item:hover {
+                    color: #FFD700 !important;
+                    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+                }
+
+            .navbar-custom .dropdown-menu {
+                background-color: #3b1f1f;
+                border: none;
+            }
+
+        /* FOOTER */
+        footer {
+            background-color: #2e1a15;
+            color: #f3d9a1;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+            footer a {
+                color: #FFD700;
+                text-decoration: none;
+            }
+
+                footer a:hover {
+                    text-decoration: underline;
+                }
+
+        /* BOUTON MENU LATÉRAL */
+        #toggleMenu {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 2100;
+            background-color: #f3c623;
+            border: none;
+            border-radius: 10px;
+            width: 45px;
+            height: 45px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+            #toggleMenu:hover {
+                transform: scale(1.1);
+                box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+            }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 260px;
+            height: 100vh;
+            background-color: #fffaf0;
+            border-right: 2px solid #e0cba8;
+            padding: 1rem;
+            z-index: 2000;
+            overflow-y: auto;
+            box-shadow: 5px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #d9b98c;
+            padding-bottom: 10px;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            z-index: 1500;
+        }
+
+        main {
+            animation: fadeIn 0.6s ease;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom shadow-sm py-3">
+            <div class="container-fluid">
+                <!-- LOGO -->
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/choco-log.png" alt="ChocoLinda" width="50" class="me-2">
+                    <span>ChocoLinda</span>
+                </a>
+
+                <!-- TOGGLER MOBILE -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                        aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- NAVIGATION LINKS -->
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Panier" asp-action="Index">Mon Panier</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Produits</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Product" asp-action="Index">Tous les articles</a></li>
+                                <li><a class="dropdown-item" asp-controller="Product" asp-action="Create">Ajouter un produit</a></li>
+                            </ul>
+                        </li>
+
+                        @if (SignInManager.IsSignedIn(User) && User.IsInRole("admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Administration</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="CreateRole">Créer rôle</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="ListRoles">Liste rôles</a></li>
+                                </ul>
+                            </li>
+                        }
+
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a></li>
+                    </ul>
+
+                    <!-- RECHERCHE -->
+                    <form class="d-flex me-3" asp-controller="Product" asp-action="Search">
+                        <input class="form-control me-2" type="search" placeholder="Rechercher" name="val">
+                        <button class="btn btn-warning" type="submit">OK</button>
+                    </form>
+
+                    <!-- LOGIN / LOGOUT -->
+                    <ul class="navbar-nav">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                <form method="post" asp-controller="Account" asp-action="Logout">
+                                    <button type="submit" class="btn btn-link nav-link text-warning">
+                                        Déconnexion (@User.Identity?.Name)
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Inscription</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Connexion</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BOUTON D’OUVERTURE DU MENU -->
+    <button id="toggleMenu">
+        <img src="~/images/categorie.png" alt="Catégories" width="25" />
+    </button>
+
+    <!-- OVERLAY ET MENU LATÉRAL -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    @await Html.PartialAsync("_CategoriesMenu", categories)
+
+    <main class="container-fluid py-4">
+        @RenderBody()
+    </main>
+
+    <footer>
+        &copy; 2025 - ChocoLinda | <a asp-controller="Home" asp-action="Privacy">Confidentialité</a>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            // Ouverture / fermeture du menu latéral
+            $("#toggleMenu").click(function () {
+                $("#sidebar").animate({ left: "0" }, 400);
+                $("#sidebarOverlay").fadeIn(300);
+            });
+
+            $("#closeSidebar, #sidebarOverlay").click(function () {
+                $("#sidebar").animate({ left: "-280px" }, 400);
+                $("#sidebarOverlay").fadeOut(300);
+            });
+
+            // Animation sur les liens du menu
+            $(".nav-link, .dropdown-item").hover(
+                function () {
+                    $(this).stop().animate({ paddingLeft: "10px" }, 200);
+                },
+                function () {
+                    $(this).stop().animate({ paddingLeft: "0px" }, 200);
+                }
+            );
+
+            // Effet sur les boutons
+            $("button, .btn").hover(
+                function () {
+                    $(this).css("box-shadow", "0 0 10px rgba(255,215,0,0.6)");
+                },
+                function () {
+                    $(this).css("box-shadow", "none");
+                }
+            );
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+   
+</body>
+</html>
